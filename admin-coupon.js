@@ -27,7 +27,8 @@
 <div class="field" style="margin-top:14px"><label for="cpPass">Admin password</label><input id="cpPass" type="password" autocomplete="off"></div>
 <button class="btn btn-primary block" id="cpSave" type="button" style="margin-top:12px">Coupon save karo</button>
 <p class="status" id="cpMsg2" hidden></p>
-<h3>Bane hue coupons</h3><div id="cpList"><p class="hint">Neeche list aayegi.</p></div></details>`);
+<h3>Bane hue coupons</h3><div id="cpList"><p class="hint">Neeche list aayegi.</p></div>
+<h3>Telegram order alert</h3><p class="hint">Naye order par Telegram me message aata hai. Yahan se test message bhej kar check karo.</p><button class="btn btn-ghost block" id="tgTest" type="button">Telegram test message bhejo</button></details>`);
   const rup = n => "₹" + Number(n || 0);
   const forTxt = f => f === "web" ? "Sirf website" : f === "express" ? "Sirf Express" : "Website + Express";
   function sync() {
@@ -81,6 +82,7 @@
       msg("Coupon " + j.coupon.code + " save ho gaya."); $("#cpCodeIn").value = ""; $("#cpVal").value = ""; sync(); list();
     } catch (e) { msg(e.message, true); }
   });
+  $("#tgTest").addEventListener("click", async () => { msg("Test bhej raha hoon..."); try { await srv("/admin/tg-test", "POST", {}); msg("Test message bhej diya. Telegram me dekho."); } catch (e) { msg(e.message, true); } });
   $("#cpList").addEventListener("click", async e => {
     const b = e.target.closest("button"); if (!b) return;
     const code = b.dataset.e || b.dataset.t || b.dataset.d, c = cache.find(x => x.code === code); if (!c) return;
