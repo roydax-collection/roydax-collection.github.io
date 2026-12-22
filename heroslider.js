@@ -16,7 +16,7 @@
   var box = document.createElement("section");
   box.className = "hs"; box.setAttribute("aria-label", "Winter collection");
   var w = document.createElement("div"); w.className = "hs-wrap";
-  var im = new Image(); im.src = "hero-main.jpg?v=1"; im.width = 1080; im.height = 1350;
+  var im = new Image(); im.src = "hero-main.jpg?v=2"; im.width = 1080; im.height = 1350;
   im.alt = "ROYDAX winter collection: hoodies, sweatshirts and jackets"; im.decoding = "async"; im.setAttribute("fetchpriority", "high");
   var row = document.createElement("div"); row.className = "hs-row";
   var a = document.createElement("a"); a.className = "hs-btn"; a.href = "#shop"; a.textContent = "Shop the collection";
