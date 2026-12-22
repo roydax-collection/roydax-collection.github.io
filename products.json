@@ -58,7 +58,7 @@
     },
     {
       "id": "pmxyydrvw",
-      "name": "Men's Regular Fit Multicolor Checked Cotton Blend Casual Shirt | Full Sleeves",
+      "name": "Men's Regular Fit Multicolor Checked Cotton Blend Casual Shirt | Full Sleeves (Green)",
       "category": "Men",
       "price": 449,
       "mrp": 549,
@@ -80,7 +80,9 @@
         "images/pmxyydrvw-mxyyh0594.jpg"
       ],
       "img": "images/pmxyydrvw-mxyyh0590.jpg",
-      "soldOut": false
+      "soldOut": false,
+      "color": "Green",
+      "grp": "plaid-checked-shirt"
     },
     {
       "id": "pmxt104a5",
@@ -1312,5 +1314,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-22T17:21:58.011Z"
+  "updated": "2026-12-22T17:22:29.049Z"
 }
