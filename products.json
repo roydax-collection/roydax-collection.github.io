@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "pmxyyw7o0",
+      "name": "Men's Regular Fit Multicolor Checked Cotton Blend Casual Shirt | Full Sleeves (Navy Blue)",
+      "category": "Men",
+      "price": 449,
+      "mrp": 549,
+      "desc": "Upgrade your everyday wardrobe with this stylish and comfortable Multicolor Checked Casual Shirt. Crafted from a soft and breathable Cotton Blend fabric, this s",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmxyyw7o0-mxyz03df0.jpg",
+        "images/pmxyyw7o0-mxyz03df1.jpg",
+        "images/pmxyyw7o0-mxyz03df2.jpg",
+        "images/pmxyyw7o0-mxyz03df3.jpg",
+        "images/pmxyyw7o0-mxyz03df4.jpg"
+      ],
+      "img": "images/pmxyyw7o0-mxyz03df0.jpg",
+      "soldOut": false,
+      "color": "Navy Blue",
+      "grp": "plaid-checked-shirt"
+    },
+    {
       "id": "pmxyyqj47",
       "name": "1. Men's Regular Fit Multicolor Checked Cotton Blend Casual Shirt | Full Sleeves",
       "category": "Men",
@@ -1282,5 +1310,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-22T17:15:36.327Z"
+  "updated": "2026-12-22T17:21:24.200Z"
 }
