@@ -141,7 +141,7 @@
       const v = inp.value.trim();
       if (!/^[1-9][0-9]{5}$/.test(v)) { out.textContent = "Please enter a valid 6-digit pincode."; return; }
       store.set("rf-pin", v);
-      out.innerHTML = "Delivery to <b>" + esc(v) + "</b>: estimated <b>" + fmt(addDays(4)) + " to " + fmt(addDays(7)) + "</b>. Free delivery on online payment. Cash on delivery needs a " + inr(S.codAdvance) + " advance.";
+      out.innerHTML = "Delivery to <b>" + esc(v) + "</b>: estimated <b>" + fmt(addDays(4)) + " to " + fmt(addDays(7)) + "</b>. A small delivery charge applies below the free-delivery limit. Cash on delivery needs a " + inr(S.codAdvance) + " advance.";
     };
     d.querySelector("button").addEventListener("click", run);
     inp.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
