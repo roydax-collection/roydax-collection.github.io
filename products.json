@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmy07h1yh",
+      "name": "Men's Pack of 2 Black & Grey Printed Cotton Straight Fit Track Pants / Joggers ( (Black and grey)",
+      "category": "Men",
+      "price": 599,
+      "mrp": 699,
+      "desc": "Upgrade your daily activewear and casual wardrobe with this Pack of 2 Men's Black & Grey Printed Track Pants. Crafted from soft, breathable 100% Cotton fabric,",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy07h1yh-my07jph50.jpg",
+        "images/pmy07h1yh-my07jph51.jpg",
+        "images/pmy07h1yh-my07jph52.jpg",
+        "images/pmy07h1yh-my07jph53.jpg",
+        "images/pmy07h1yh-my07jph54.jpg"
+      ],
+      "img": "images/pmy07h1yh-my07jph50.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy06x0c5",
       "name": "Women's Sky Blue High Rise Loose Fit Stretchable Wide Leg Denim Jeans",
       "category": "Women",
@@ -1410,5 +1436,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T13:56:40.683Z"
+  "updated": "2026-12-23T14:08:34.696Z"
 }
