@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmy08e1tc",
+      "name": "Men's Grey & Black Colorblock Graphic Printed Round Neck Short Sleeve T-Shirt (A (Grey  Black)",
+      "category": "Men",
+      "price": 249,
+      "mrp": 299,
+      "desc": "Upgrade your everyday street-style look with this trendy Men's Grey & Black Graphic Printed T-Shirt. Crafted from soft, breathable cotton-blend fabric for all-d",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy08e1tc-my08g8vs0.jpg",
+        "images/pmy08e1tc-my08g8vs1.jpg",
+        "images/pmy08e1tc-my08g8vs2.jpg",
+        "images/pmy08e1tc-my08g8vs3.jpg"
+      ],
+      "img": "images/pmy08e1tc-my08g8vs0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy0824vt",
       "name": "Unisex Black Red Snake Printed Cotton Straight / Wide Leg Track Pants / Baggy Jo",
       "category": "Women",
@@ -1486,5 +1510,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T14:24:43.974Z"
+  "updated": "2026-12-23T14:33:43.776Z"
 }
