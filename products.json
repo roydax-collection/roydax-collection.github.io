@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmy06x0c5",
+      "name": "Women's Sky Blue High Rise Loose Fit Stretchable Wide Leg Denim Jeans",
+      "category": "Women",
+      "price": 399,
+      "mrp": 480,
+      "desc": "Elevate your everyday casual look with these trendy Sky Blue High-Rise Loose Fit Jeans. Made from a soft, s",
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmy06x0c5-my072gw90.jpg",
+        "images/pmy06x0c5-my072gw91.jpg",
+        "images/pmy06x0c5-my072gw92.jpg",
+        "images/pmy06x0c5-my072gw93.jpg"
+      ],
+      "img": "images/pmy06x0c5-my072gw90.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy06odve",
       "name": "HOOZ BERRY Women High-Waisted Charcoal Grey Baggy / Loose Fit Denim Jeans (Medium Grey)",
       "category": "Women",
@@ -1386,5 +1410,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T13:45:33.812Z"
+  "updated": "2026-12-23T13:54:59.551Z"
 }
