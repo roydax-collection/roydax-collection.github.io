@@ -229,7 +229,7 @@
         "images/pmxt0j79s-mxt0llkp5.jpg"
       ],
       "img": "images/pmxt0j79s-mxt0llkp0.jpg",
-      "soldOut": false
+      "soldOut": true
     },
     {
       "id": "pmxt0a2ri",
@@ -1410,5 +1410,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T13:54:59.551Z"
+  "updated": "2026-12-23T13:56:40.683Z"
 }
