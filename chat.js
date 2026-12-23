@@ -42,7 +42,7 @@
   const waLink = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Roydax Collection, " + (t || "I need help.") + " (" + location.href.split("#")[0] + ")");
   const OWNER = t => ({ label: "Chat with owner on WhatsApp", href: waLink(t), wa: 1 });
   const TRACK = { label: "Track order", href: "track.html" };
-  const fee = () => "Delivery is free when you pay online. For Cash on delivery, a " + inr(S.codFee) + " delivery charge applies below " + inr(S.freeAbove) + ", and it is free above that.";
+  const fee = () => "A " + inr(S.codFee) + " delivery charge applies below " + inr(S.freeAbove) + " on every order (online payment or Cash on delivery), and delivery is free above that.";
 
   const R = [
     [/damag|defect|wrong (size|product|item|colo)|galat|kharab|broken|torn|fata|not received|nahi (mila|aaya)|fraud|cheat|scam|complain|missing/, q => ({
@@ -53,7 +53,7 @@
     [/(delivery|shipping|courier) (charge|fee|cost|free)|free delivery|charges?\b/, () => ({ t: fee() })],
       [/deliver|ship|dispatch|days|kitne din|kab|how long|when|time/, () => ({ t: "Orders are dispatched in 1 to 2 business days and delivered in 4 to 7 business days across India. Tracking details are shared by SMS, WhatsApp or email once your order ships.", a: [TRACK] })],
     [/return|exchange|refund|wapas|replace/, () => ({ t: "Report a damaged, defective or wrong product within 48 hours of delivery with your Order ID and an unboxing video (compulsory). Without the video we cannot accept a return. Items must be unused with tags. Refunds take about 7 to 10 days after we receive and inspect the return.", a: [{ label: "Read full policy", href: "policies.html#returns" }] })],
-    [/pay|upi|card|gpay|phonepe|paytm|online|paisa|paise/, () => ({ t: "You can pay online with UPI and trusted payment apps at checkout (delivery is free), or choose Cash on delivery with a " + inr(S.codAdvance) + " advance." })],
+    [/pay|upi|card|gpay|phonepe|paytm|online|paisa|paise/, () => ({ t: "You can pay online with UPI and trusted payment apps at checkout, or choose Cash on delivery with a " + inr(S.codAdvance) + " advance." })],
     [/size|chest|waist|fit|length|chart|oversize|\bxl\b|xxl/, () => ({ t: "Every product page has a Size guide under Choose size. Oversized and relaxed styles fit looser. Between two sizes? Pick the larger one." })],
     [/price|cost|rate|discount|offer|kitne ka|kimat|mrp|coupon/, () => ({ t: "The price and available sizes are shown on every product page." })],
     [/owner|human|person|call|phone|number|whatsapp|talk|baat|contact|support|help me|agent/, () => ({ t: "You can reach the owner on WhatsApp +91 92510 73424, " + HOURS + ".", a: [OWNER()] })],
