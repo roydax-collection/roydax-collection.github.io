@@ -5,4 +5,4 @@
   y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
 })(window, document, "clarity", "script", "zlevgqfva7");
 /* Help chat, store extras, wishlist and ratings */
-["chat.js?v=2", "extras.js?v=2", "wish.js?v=1", "rate.js?v=1", "sizechart.js?v=1", "colors.js?v=1"].forEach(function (f) { var s = document.createElement("script"); s.src = f; s.defer = true; document.body.appendChild(s); });
+["chat.js?v=3", "extras.js?v=3", "wish.js?v=1", "rate.js?v=1", "sizechart.js?v=1", "colors.js?v=1"].forEach(function (f) { var s = document.createElement("script"); s.src = f; s.defer = true; document.body.appendChild(s); });
