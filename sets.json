@@ -1,0 +1,11 @@
+{
+  "off": 50,
+  "sets": [
+    { "id": "m1", "who": "Men", "title": "Hoodie + Track pants", "items": ["pmxbk1ymt", "pmx1nbf5a"] },
+    { "id": "m2", "who": "Men", "title": "T-shirt + Track pants", "items": ["pmwyszt9r", "pmwys2dlv"] },
+    { "id": "m3", "who": "Men", "title": "Shirt + Baggy jeans", "items": ["pmwyfanww", "pmx60d2x1"] },
+    { "id": "w1", "who": "Women", "title": "Crop hoodie + Track pants", "items": ["pmxstsvno", "pmxsqxxds"] },
+    { "id": "w2", "who": "Women", "title": "T-shirt + Track pants", "items": ["pmwygr1ah", "pmxsqxxds"] },
+    { "id": "w3", "who": "Women", "title": "Hoodie + Baggy jeans", "items": ["pmxt104a5", "pmxyzpsrh"] }
+  ]
+}
