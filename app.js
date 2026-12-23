@@ -101,7 +101,7 @@ const subtotal = () => cartLines().reduce((s, i) => s + pz(i.p, i.size) * i.qty,
 const shipFee = () => subtotal() > 0 && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
 // Coupon discount (set by coupon.js, only while online payment or COD advance is used)
 const couponOff = () => state.coupon && (CONFIG.api && ($("#payMode").value === "ONLINE" || codAdv())) ? Math.min(state.coupon.off, subtotal()) : 0;
-const total = () => subtotal() - couponOff() + shipFee();
+const total = () => subtotal() - couponOff() - (window.setOff ? window.setOff() : 0) + shipFee();
 
 function renderCart() {
 const lines = cartLines(), count = lines.reduce((s, i) => s + i.qty, 0), sub = subtotal();
@@ -300,6 +300,7 @@ document.dispatchEvent(new Event("rf-settings"));
 renderArches(); renderChips(); renderProducts(); renderCart();
 }
 loadProducts();
+
 
 
 
