@@ -1,6 +1,30 @@
 {
   "products": [
     {
+      "id": "pmy06odve",
+      "name": "HOOZ BERRY Women High-Waisted Charcoal Grey Baggy / Loose Fit Denim Jeans (Medium Grey)",
+      "category": "Women",
+      "price": 399,
+      "mrp": 489,
+      "desc": "Upgrade your everyday casual wardrobe with these stylish HOOZ BERRY Women’s Grey High-Rise Loose Fit Jeans. Crafted from a comfortable and stretchable cotton bl",
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmy06odve-my06q8wu0.jpg",
+        "images/pmy06odve-my06q8wu1.jpg",
+        "images/pmy06odve-my06q8wu2.jpg",
+        "images/pmy06odve-my06q8wu3.jpg"
+      ],
+      "img": "images/pmy06odve-my06q8wu0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmxyzpsrh",
       "name": "Women's High Rise Light Blue Loose Fit Baggy Stretchable Denim Jeans",
       "category": "Women",
@@ -1362,5 +1386,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-22T17:42:42.137Z"
+  "updated": "2026-12-23T13:45:33.812Z"
 }
