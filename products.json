@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmy07sj83",
+      "name": "Men's Pack of 2 Black & Grey Self-Design Cotton Straight Fit Track Pants / Jogge",
+      "category": "Men",
+      "price": 599,
+      "mrp": 699,
+      "desc": "Upgrade your everyday athleisure and casual wardrobe with this Pack of 2 Men's Black & Grey Self-Design Track Pants. Made from soft, breathable Cotton fabric, t",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy07sj83-my07tln80.jpg",
+        "images/pmy07sj83-my07tln81.jpg",
+        "images/pmy07sj83-my07tln82.jpg",
+        "images/pmy07sj83-my07tln83.jpg"
+      ],
+      "img": "images/pmy07sj83-my07tln80.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy07h1yh",
       "name": "Men's Pack of 2 Black & Grey Printed Cotton Straight Fit Track Pants / Joggers ( (Black and grey)",
       "category": "Men",
@@ -1436,5 +1461,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T14:08:34.696Z"
+  "updated": "2026-12-23T14:16:14.482Z"
 }
