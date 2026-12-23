@@ -97,8 +97,8 @@ return `<article class="card${p.soldOut ? " is-sold" : ""}">
 
 const cartLines = () => state.cart.map(i => ({ ...i, p: products.find(p => p.id === i.id) })).filter(i => i.p);
 const subtotal = () => cartLines().reduce((s, i) => s + pz(i.p, i.size) * i.qty, 0);
-// One delivery charge per order, on cash on delivery only. Online payment is always free delivery.
-const shipFee = () => $("#payMode").value === "COD" && subtotal() > 0 && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
+// One delivery charge per order (same for online payment and cash on delivery), free above the limit set in admin.
+const shipFee = () => subtotal() > 0 && subtotal() < CONFIG.freeDeliveryAbove ? CONFIG.codFee : 0;
 // Coupon discount (set by coupon.js, only while online payment or COD advance is used)
 const couponOff = () => state.coupon && (CONFIG.api && ($("#payMode").value === "ONLINE" || codAdv())) ? Math.min(state.coupon.off, subtotal()) : 0;
 const total = () => subtotal() - couponOff() + shipFee();
@@ -114,7 +114,7 @@ $("#cartItems").innerHTML = lines.length ? lines.map((i, idx) => `
 <button class="rm" type="button" data-rm="${idx}">Remove</button>
 </div>`).join("") : `<div class="cart-empty">Your bag is empty.<br>Pick a size and tap Add to bag.</div>`;
 
-const left = CONFIG.freeDeliveryAbove - sub, cod = $("#payMode").value === "COD" && CONFIG.codFee > 0;
+const left = CONFIG.freeDeliveryAbove - sub, cod = CONFIG.codFee > 0;
 const ship = $("#ship");
 ship.style.setProperty("--p", (cod ? Math.min(100, sub / CONFIG.freeDeliveryAbove * 100) : 100) + "%");
 ship.innerHTML = !cod ? `Free delivery on this order<i></i>` : sub === 0 ? `Free delivery on orders above ${inr(CONFIG.freeDeliveryAbove)}<i></i>`
@@ -300,6 +300,7 @@ document.dispatchEvent(new Event("rf-settings"));
 renderArches(); renderChips(); renderProducts(); renderCart();
 }
 loadProducts();
+
 
 
   
