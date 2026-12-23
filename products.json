@@ -1,6 +1,31 @@
 {
   "products": [
     {
+      "id": "pmy0824vt",
+      "name": "Unisex Black Red Snake Printed Cotton Straight / Wide Leg Track Pants / Baggy Jo",
+      "category": "Women",
+      "price": 349,
+      "mrp": 449,
+      "desc": "Make a bold streetwear statement with these trendy Unisex Black Red Snake Printed Track Pants. Designed for both Men & Women, these full-length straight/wide-le",
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "type": "kurti",
+      "tone": "#8c2f45",
+      "images": [
+        "images/pmy0824vt-my084k3r0.jpg",
+        "images/pmy0824vt-my084k3r1.jpg",
+        "images/pmy0824vt-my084k3r2.jpg",
+        "images/pmy0824vt-my084k3r3.jpg",
+        "images/pmy0824vt-my084k3r4.jpg"
+      ],
+      "img": "images/pmy0824vt-my084k3r0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy07sj83",
       "name": "Men's Pack of 2 Black & Grey Self-Design Cotton Straight Fit Track Pants / Jogge",
       "category": "Men",
@@ -1461,5 +1486,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T14:16:14.482Z"
+  "updated": "2026-12-23T14:24:43.974Z"
 }
