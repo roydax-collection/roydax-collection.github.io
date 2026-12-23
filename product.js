@@ -96,7 +96,7 @@
 <div><h2>Product details</h2><p class="pp-desc">${esc(p.desc)}</p>
 <ul class="pp-list">
 <li>Size available: ${esc((p.sizes || []).join(", "))}</li>
-<li>Free delivery on online payment (UPI, card)</li>
+<li>Pay online (UPI, card) or choose cash on delivery</li>
 <li>Cash on delivery available.${esc(adv + fee)}</li>
 <li><span>Report damaged or wrong products within 48 hours with an unboxing video. <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
 </div></div>
