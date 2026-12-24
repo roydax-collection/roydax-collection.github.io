@@ -32,9 +32,9 @@
     const btn = $("#pshGo"); btn.disabled = true;
     try {
       const p = $("#pshP").value, body = { title: $("#pshT").value, body: $("#pshB").value, url: p ? "./?p=" + encodeURIComponent(p) : "./" };
-      let sent = 0, removed = 0, cursor = ""; msg("Bhej raha hoon…");
-      do { const j = await srv(Object.assign({ cursor }, body)); sent += j.sent; removed += j.removed; cursor = j.cursor || ""; msg("Bhej diya: " + sent); } while (cursor);
-      msg("Ho gaya. " + sent + " phone par bheja gaya." + (removed ? " (" + removed + " purane hata diye)" : ""));
+      let sent = 0, removed = 0, cursor = "", fail = "";
+      do { const j = await srv(Object.assign({ cursor }, body));.sent += j.sent += j.sent; removed += j.removed; if (j.fails && j.fails.length) fail = j.fails[0];
+      msg("Ho gaya. " + sent + " phone par bheja gaya." + fail ? " Error: " + fail + " " : "") +(removed ? " (" + removed + " purane hata diye)" : ""));
       if (store && store.set) store.set("rudra-admin-pw", $("#pshPw").value);
     } catch (e) { msg(e.message); }
     btn.disabled = false;
