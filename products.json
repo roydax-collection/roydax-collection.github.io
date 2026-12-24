@@ -1,6 +1,32 @@
 {
   "products": [
     {
+      "id": "pmy1ir96l",
+      "name": "Men's Black \"TRUE Grit\" Neon Typography Oversized Cotton T-Shirt (Front & Back P (Black.)",
+      "category": "Men",
+      "price": 349,
+      "mrp": 0,
+      "desc": "Upgrade your street-style wardrobe with this trendy black oversized t-shirt featuring a bold glowing pink neon \"Grit\" chest print and a statement \"TRUE Grit\" st",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy1ir96l-my1isq220.jpg",
+        "images/pmy1ir96l-my1isq221.jpg",
+        "images/pmy1ir96l-my1isq222.jpg",
+        "images/pmy1ir96l-my1isq223.jpg",
+        "images/pmy1ir96l-my1isq224.jpg"
+      ],
+      "img": "images/pmy1ir96l-my1isq220.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy1hwlrb",
       "name": "Men's Steel Blue Anime Graphic Print Round Neck Cotton Blend T-Shirt",
       "category": "Men",
@@ -1533,5 +1559,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-24T11:47:24.746Z"
+  "updated": "2026-12-24T12:11:02.756Z"
 }
