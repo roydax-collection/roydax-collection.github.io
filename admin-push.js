@@ -26,7 +26,7 @@
   $("#pshd").addEventListener("toggle", async e => {
     if (!e.target.open) return;
     $("#pshP").innerHTML = '<option value="">Home page</option>' + S.products.filter(p => !p.soldOut).map(p => `<option value="${esc(p.id)}">${esc(String(p.name).slice(0, 40))}</option>`).join("");
-    if ($("#pshPw").value) { try { const c = await srv({ mode: "count" }); $("#pshCnt").textContent = "Abhi " + c.count + (c.more ? "+" : "") + " phone alerts par hain."; } catch (x) {} }
+    if ($("#pshPw").value) { try { const c = await srv({ mode: "count" }); $("#pshCnt").textContent = "Alerts allow: " + c.count + (c.more ? "+" : "") + " phone."; const a = await getApi(), r = await fetch(a + "/admin/devices", { method: "POST", headers: { "content-type": "application/json", "x-admin-password": $("#pshPw").value }, body: "{}" }), d = await r.json(); if (r.ok) $("#pshCnt").textContent += " App wale phone: " + d.total + (d.more ? "+" : "") + " (7 din me khule: " + d.week + ", 30 din me: " + d.month + ")."; } catch (x) {} }
   });
   $("#pshGo").addEventListener("click", async () => {
     const btn = $("#pshGo"); btn.disabled = true;
@@ -39,4 +39,4 @@
     } catch (e) { msg(e.message); }
     btn.disabled = false;
   });
-})();
+})()
