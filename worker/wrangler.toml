@@ -6,4 +6,4 @@ keep_vars = true
 [[kv_namespaces]]
 binding = "RF"
 id = "9292d165c5d94fffb51c21349833e4a4"
-# build test
+# build test 2
