@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmy1hwlrb",
+      "name": "Men's Steel Blue Anime Graphic Print Round Neck Cotton Blend T-Shirt",
+      "category": "Men",
+      "price": 349,
+      "mrp": 0,
+      "desc": "Elevate your everyday streetwear look with this comfortable steel blue t-shirt featuring a vibrant chest anime graphic print. Crafted from a soft, breathable co",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy1hwlrb-my1hyg0u0.jpg",
+        "images/pmy1hwlrb-my1hyg0u1.jpg",
+        "images/pmy1hwlrb-my1hyg0u2.jpg"
+      ],
+      "img": "images/pmy1hwlrb-my1hyg0u0.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy08e1tc",
       "name": "Men's Grey & Black Colorblock Graphic Printed Round Neck Short Sleeve T-Shirt (A (Grey  Black)",
       "category": "Men",
@@ -1510,5 +1533,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-23T14:33:43.776Z"
+  "updated": "2026-12-24T11:47:24.746Z"
 }
