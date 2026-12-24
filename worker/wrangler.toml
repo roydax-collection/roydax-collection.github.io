@@ -1,6 +1,6 @@
 name = "rudra-pay"
 main = "worker.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2026-11-28"
 keep_vars = true
 
 [[kv_namespaces]]
