@@ -13,7 +13,7 @@
   async function subscribe(link) {
     try {
       const perm = await Notification.requestPermission();
-      if (perm !== "granted") return say("Alerts allow nahi hue.");
+      if (perm !== "granted") { link.remove(); return say("Alerts allow nahi hue."); }
       const reg = await navigator.serviceWorker.ready;
       const k = (await (await fetch((await getApi()) + "/push/key")).json()).key;
       const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(k) });
@@ -26,9 +26,23 @@
       const reg = await navigator.serviceWorker.ready;
       const have = await reg.pushManager.getSubscription();
       if (have && Notification.permission === "granted") return send(have);
-      const nav = document.querySelector('footer nav[aria-label="Policies"]'); if (!nav) return;
-      const a = document.createElement("a"); a.href = "#"; a.textContent = "Get new-drop alerts";
-      a.addEventListener("click", e => { e.preventDefault(); subscribe(a); }); nav.appendChild(a);
+      const nav = document.querySelector('footer nav[aria-label="Policies"]');
+      let a = null, bar = null;
+      const kill = () => { if (a) { a.remove(); a = null; } if (bar) { bar.remove(); bar = null; } };
+      if (nav) { a = document.createElement("a"); a.href = "#"; a.textContent = "Get new-drop alerts"; a.addEventListener("click", e => { e.preventDefault(); subscribe({ remove: kill }); }); nav.appendChild(a); }
+      const K = "rf_pb", seen = () => { try { return Date.now() - (+localStorage.getItem(K) || 0) < 432e6; } catch (e) { return false; } };
+      if (seen()) return;
+      const css = document.createElement("style");
+      css.textContent = ".pb{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:95;display:flex;align-items:center;gap:10px;max-width:460px;margin:0 auto;padding:10px 12px;border-radius:14px;background:#1a1308;color:#f3e9d2;border:1px solid #c9a25f;box-shadow:0 8px 24px rgba(0,0,0,.45);font:600 13px/1.3 system-ui,sans-serif}.pb span{flex:1;min-width:0}.pb button{border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}.pb .go{background:#c9a25f;color:#1a1308}.pb .x{background:none;color:#f3e9d2;font-size:18px;padding:4px 8px}";
+      document.head.appendChild(css);
+      setTimeout(() => {
+        if (document.querySelector(".pb") || Notification.permission !== "default") return;
+        bar = document.createElement("div"); bar.className = "pb"; bar.setAttribute("role", "region");
+        bar.innerHTML = '<span>Get an alert when new styles drop</span><button type="button" class="go">Allow</button><button type="button" class="x" aria-label="Close">\u00d7</button>';
+        bar.querySelector(".go").addEventListener("click", () => subscribe({ remove: kill }));
+        bar.querySelector(".x").addEventListener("click", () => { try { localStorage.setItem(K, String(Date.now())); } catch (e) {} kill(); });
+        document.body.appendChild(bar);
+      }, standalone ? 4000 : 20000);
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
