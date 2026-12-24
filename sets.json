@@ -1,11 +1,18 @@
 {
   "off": 50,
   "sets": [
-    { "id": "m1", "who": "Men", "title": "Hoodie + Track pants", "items": ["pmxbk1ymt", "pmx1nbf5a"] },
-    { "id": "m2", "who": "Men", "title": "T-shirt + Track pants", "items": ["pmwyszt9r", "pmwys2dlv"] },
-    { "id": "m3", "who": "Men", "title": "Shirt + Baggy jeans", "items": ["pmwyfanww", "pmx60d2x1"] },
-    { "id": "w1", "who": "Women", "title": "Crop hoodie + Track pants", "items": ["pmxstsvno", "pmxsqxxds"] },
-    { "id": "w2", "who": "Women", "title": "T-shirt + Track pants", "items": ["pmwygr1ah", "pmxsqxxds"] },
-    { "id": "w3", "who": "Women", "title": "Hoodie + Baggy jeans", "items": ["pmxt104a5", "pmxyzpsrh"] }
+    {"id": "m1", "who": "Men", "title": "Hoodie + Track pants", "items": ["pmxbk1ymt", "pmx1nbf5a"]},
+    {"id": "m2", "who": "Men", "title": "T-shirt + Track pants", "items": ["pmwyszt9r", "pmwys2dlv"]},
+    {"id": "m3", "who": "Men", "title": "Shirt + Baggy jeans", "items": ["pmwyfanww", "pmx60d2x1"]},
+    {"id": "w1", "who": "Women", "title": "Crop hoodie + Track pants", "items": ["pmxstsvno", "pmxsqxxds"]},
+    {"id": "w2", "who": "Women", "title": "T-shirt + Track pants", "items": ["pmwygr1ah", "pmxsqxxds"]},
+    {"id": "w3", "who": "Women", "title": "Hoodie + Baggy jeans", "items": ["pmxt104a5", "pmxyzpsrh"]},
+    {"id": "m4", "who": "Men", "title": "T-shirt + Track pants", "items": ["pmy08e1tc", "pmy07h1yh"]},
+    {"id": "m5", "who": "Men", "title": "Checked shirt + Baggy jeans", "items": ["pmxyyw7o0", "pmx60d2x1"]},
+    {"id": "m6", "who": "Men", "title": "Sweatshirt + Track pants", "items": ["pmxokqejn", "pmx1nbf5a"]},
+    {"id": "w4", "who": "Women", "title": "Meow hoodie + Track pants", "items": ["pmxsrnoyf", "pmy0824vt"]},
+    {"id": "w5", "who": "Women", "title": "Sweatshirt + Wide leg jeans", "items": ["pmxag896l", "pmy06x0c5"]},
+    {"id": "w6", "who": "Women", "title": "Varsity hoodie + Baggy jeans", "items": ["pmxo8afr8", "pmy06odve"]},
+    {"id": "w7", "who": "Women", "title": "Striped sweatshirt + Baggy jeans", "items": ["pmxt0a2ri", "pmxyzhhsj"]}
   ]
 }
