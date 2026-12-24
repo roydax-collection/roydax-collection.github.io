@@ -199,4 +199,250 @@ async function checkCoupon(env, rawCode, gross, phone, scope) {
                                                                               }
 
                                                                               async function verify(env, b) {
-                                                                              const cfg = await getCfg(env), o = a
+                                                                                                                                                            const cfg = await getCfg(env), o = await getOrder(env, String(b.razorpay_order_id || ""));
+                                                                              if (!cfg.keySecret || !o) return out({ ok: false }, 400);
+                                                                              const sig = await hmac(cfg.keySecret, o.id + "|" + b.razorpay_payment_id);
+                                                                              if (!same(sig, b.razorpay_signature)) return out({ ok: false }, 400);
+                                                                              if (o.status === "created" || o.status === "cancelled") {
+                                                                              if (!(await paidOk(cfg, o, String(b.razorpay_payment_id)).catch(() => false))) return out({ ok: false }, 400);
+                                                                              await markPaid(env, o, b.razorpay_payment_id);
+                                                                              }
+                                                                              return out({ ok: true, ref: o.ref });
+                                                                              }
+
+                                                                              async function webhook(env, req) {
+                                                                              const cfg = await getCfg(env), raw = await req.text();
+                                                                              if (!cfg.webhookSecret || !same(await hmac(cfg.webhookSecret, raw), req.headers.get("x-razorpay-signature"))) return out({ ok: false }, 400);
+                                                                              let ev; try { ev = JSON.parse(raw); } catch (e) { return out({ ok: false }, 400); }
+                                                                              const pay = ev.payload && ev.payload.payment && ev.payload.payment.entity;
+                                                                              if (pay && (ev.event === "payment.captured" || ev.event === "order.paid")) {
+                                                                              const o = await getOrder(env, pay.order_id);
+                                                                              if (o && pay.amount === o.amount) await markPaid(env, o, pay.id);
+                                                                              }
+                                                                              return out({ ok: true });
+                                                                              }
+
+                                                                              // Customer tracking: needs the order number (RFxxxxx) AND the last 4 digits of the phone. Shows no address or full phone.
+                                                                              async function track(env, b, ip) {
+                                                                              if (await limited(env, "t:" + ip, 30, 3600)) return out({ error: "Bahut zyada koshish. Thodi der baad dekho." }, 429);
+                                                                              const ref = String(b.id || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12), l4 = String(b.last4 || "").replace(/\D/g, "");
+                                                                              const bad = out({ error: "Order nahi mila. Order ID aur phone ke aakhri 4 digit check karo." }, 404);
+                                                                              if (ref.length < 4 || l4.length !== 4) return bad;
+                                                                              let o = null, oid = await env.RF.get("x:" + ref);
+                                                                              if (oid) o = await getOrder(env, oid);
+                                                                              if (!o) {
+                                                                              const l = await env.RF.list({ prefix: "i:", limit: 60 });
+                                                                              for (const k of l.keys) { const c = await getOrder(env, k.name.split(":")[2]); if (c && String(c.ref || "").toUpperCase() === ref) { o = c; if (c.status !== "created") await env.RF.put("x:" + ref, c.id); break; } }
+                                                                              }
+                                                                              if (!o || !same(String(o.cust.phone).slice(-4), l4)) return bad;
+                                                                              return out({ ok: true, name: String(o.cust.name).split(" ")[0], status: o.status, cod: o.type === "cod", due: o.due || 0, createdAt: o.createdAt, times: o.times || {}, paidAt: o.paidAt || "", track: o.track || null, lines: (o.lines || []).map(x => ({ name: x.name, size: x.size, qty: x.qty })) });
+                                                                              }
+
+                                                                              async function admin(env, req, path) {
+                                                                              const ip = ipOf(req);
+                                                                              if (await limited(env, "f:" + ip, 5, 900, false)) return out({ error: "Bahut galat koshish. 15 minute baad dobara try karo." }, 429);
+                                                                              if (!env.ADMIN_PASSWORD || !same(req.headers.get("x-admin-password"), env.ADMIN_PASSWORD)) {
+                                                                              await limited(env, "f:" + ip, 5, 900);
+                                                                              return out({ error: "Password galat hai." }, 401);
+                                                                              }
+                                                                              const cfg = await getCfg(env);
+                                                                              if (path === "/admin/state") return out({ keyId: cfg.keyId || "", hasSecret: !!cfg.keySecret, hasWebhook: !!cfg.webhookSecret });
+                                                                              if (path === "/admin/tg-test" && req.method === "POST") { try { const r = await tgSend(env, "Test: Roydax order alert chalu hai."); return r.ok ? out({ ok: true }) : out({ error: r.why }, 400); } catch (e) { return out({ error: "Telegram error: " + String((e && e.message) || e).slice(0, 120) }, 400); } }
+                                                                              if (path === "/admin/keys" && req.method === "POST") {
+                                                                              const b = await readJson(req, 2000);
+                                                                              if (!b) return out({ error: "Data sahi nahi hai." }, 400);
+                                                                              if (b.keyId && !/^rzp_(test|live)_[A-Za-z0-9]+$/.test(b.keyId)) return out({ error: "Key ID rzp_test_ ya rzp_live_ se shuru honi chahiye." }, 400);
+                                                                              const fine = v => v == null || v === "" || (typeof v === "string" && v.length <= 200);
+                                                                              if (!fine(b.keySecret) || !fine(b.webhookSecret)) return out({ error: "Key sahi nahi hai." }, 400);
+                                                                              const next = { keyId: b.keyId || cfg.keyId, keySecret: b.keySecret || cfg.keySecret, webhookSecret: b.webhookSecret || cfg.webhookSecret };
+                                                                              await env.RF.put("cfg", JSON.stringify(next));
+                                                                              return out({ ok: true, keyId: next.keyId || "" });
+                                                                              }
+                                                                              if (path === "/admin/orders") {
+                                                                              const cursor = new URL(req.url).searchParams.get("cursor") || undefined;
+                                                                              if (!cursor && !(await env.RF.get("m1"))) {            // one-time: give older orders a list entry
+                                                                              const old = (await env.RF.list({ prefix: "o:", limit: 40 })).keys;
+                                                                              for (const k of old) { const o = await env.RF.get(k.name, "json"); if (o && !o.ix) await putOrder(env, o); }
+                                                                              await env.RF.put("m1", "1");
+                                                                              }
+                                                                              const l = await env.RF.list({ prefix: "i:", limit: 30, cursor });
+                                                                              const all = (await Promise.all(l.keys.map(k => getOrder(env, k.name.split(":")[2])))).filter(Boolean);
+                                                                             if (!cursor) { const have = new Set(all.map(x => x.id)); const ks = (await env.RF.list({ prefix: "o:", limit: 100 })).keys; for (const k of ks) { if (have.has(k.name.slice(2))) continue; const x = await env.RF.get(k.name, "json"); if (x) all.push(x); } all.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))); }
+                                                                              return out({ orders: all, cursor: l.list_complete ? "" : l.cursor });
+                                                                              }
+                                                                              if (path === "/admin/sync" && req.method === "POST") {   // asks Razorpay about unpaid orders and fixes missed ones
+                                                                              if (!cfg.keyId || !cfg.keySecret) return out({ error: "Pehle Razorpay keys save karo." }, 400);
+                                                                              const l = await env.RF.list({ prefix: "i:", limit: 40 });
+                                                                              const all = (await Promise.all(l.keys.map(k => getOrder(env, k.name.split(":")[2])))).filter(o => o && (o.status === "created" || o.status === "cancelled")).slice(0, 15);
+                                                                              let fixed = 0;
+                                                                              for (const o of all) {
+                                                                              const r = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(o.id) + "/payments", { headers: { authorization: auth(cfg) } });
+                                                                              const j = await r.json().catch(() => ({}));
+                                                                              const p = (j.items || []).find(x => x.status === "captured" && x.amount === o.amount);
+                                                                              if (p) { await markPaid(env, o, p.id); fixed++; }
+                                                                              }
+                                                                              return out({ ok: true, checked: all.length, fixed });
+                                                                              }
+                                                                              if (path === "/admin/status" && req.method === "POST") {
+                                                                              const b = await readJson(req, 2000), o = b && await getOrder(env, String(b.id || ""));
+                                                                              const RANK = { paid: 1, packed: 2, dispatched: 3, delivered: 4 };
+                                                                              if (!o || !["packed", "dispatched", "delivered", "cancelled"].includes(b.status)) return out({ error: "Nahi mila." }, 404);
+                                                                              if (b.status !== "cancelled" && (!RANK[o.status] || RANK[b.status] < RANK[o.status])) return out({ error: "Ye order abhi is status par nahi ja sakta." }, 400);
+                                                                              if (b.track && typeof b.track === "object") {
+                                                                              const t = s => String(s || "").trim().slice(0, 60), url = String(b.track.url || "").trim();
+                                                                              if (url && (!/^https:\/\/[^\s<>"']{4,280}$/.test(url))) return out({ error: "Tracking link https:// se shuru hona chahiye." }, 400);
+                                                                              o.track = { courier: t(b.track.courier), no: t(b.track.no), url };
+                                                                              }
+                                                                              const now = new Date().toISOString(); o.times = o.times || {};
+                                                                              if (b.status !== "cancelled" && !o.times[b.status]) o.times[b.status] = now;
+                                                                              o.status = b.status; await putOrder(env, o); return out({ ok: true });
+                                                                              }
+                                                                              if (path === "/admin/delete" && req.method === "POST") {   // remove an order from the list (only finished or unpaid ones)
+                                                                              const b = await readJson(req, 1000), o = b && await getOrder(env, String(b.id || ""));
+                                                                              if (!o) return out({ error: "Nahi mila." }, 404);
+                                                                              
+                                                                              if (!["created", "cancelled", "delivered"].includes(o.status)) return out({ error: "Pehle Delivered mark karo, tab hatao." }, 400);
+                                                                              if (o.status !== "delivered" && cfg.keyId && cfg.keySecret) {   // never delete an order that was actually paid
+                                                                              const r = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(o.id) + "/payments", { headers: { authorization: auth(cfg) } }).catch(() => null);
+                                                                              const j = r && r.ok ? await r.json().catch(() => null) : null;
+                                                                              if (!j) return out({ error: "Razorpay se check nahi ho paya. Thodi der baad try karo." }, 502);
+                                                                              const p = (j.items || []).find(x => x.status === "captured" && x.amount === o.amount);
+                                                                              if (p) { await markPaid(env, o, p.id); return out({ error: "Is order ka payment mil chuka hai, isliye Paid kar diya. Hatao nahi." }, 409); }
+                                                                              }
+                                                                              await env.RF.delete("o:" + o.id); if (o.ix) await env.RF.delete(o.ix); if (o.ref) await env.RF.delete("x:" + o.ref.toUpperCase());
+                                                                              return out({ ok: true });
+                                                                              }
+                                                                              if (path === "/admin/coupons") {
+                                                                              const l = await env.RF.list({ prefix: "cp:", limit: 100 });
+                                                                              const all = (await Promise.all(l.keys.map(k => env.RF.get(k.name, "json")))).filter(Boolean);
+                                                                              return out({ coupons: all });
+                                                                              }
+                                                                              if (path === "/admin/coupon" && req.method === "POST") {
+                                                                              const b = await readJson(req, 1500);
+                                                                              if (!b) return out({ error: "Data sahi nahi hai." }, 400);
+                                                                              const code = normCode(b.code), num = (v, lo, hi) => { const n = Math.round(Number(v) || 0); return n >= lo && n <= hi ? n : null; };
+                                                                              if (code.length < 3) return out({ error: "Code kam se kam 3 akshar/ank ka rakho (sirf A-Z aur 0-9)." }, 400);
+                                                                              const type = b.type === "percent" ? "percent" : "flat";
+                                                                              const value = num(b.value, 1, type === "percent" ? 90 : 5000), min = num(b.min, 0, 100000), maxOff = num(b.maxOff, 0, 100000), maxUses = num(b.maxUses, 0, 1000000);
+                                                                              if (value == null) return out({ error: type === "percent" ? "Percent 1 se 90 ke beech rakho." : "Flat rupaye 1 se 5000 ke beech rakho." }, 400);
+                                                                              if (min == null || maxOff == null || maxUses == null) return out({ error: "Min order, max off ya uses ka number sahi nahi hai." }, 400);
+                                                                              const expires = String(b.expires || "").trim();
+                                                                              if (expires && !/^\d{4}-\d{2}-\d{2}$/.test(expires)) return out({ error: "Date YYYY-MM-DD jaisi rakho." }, 400);
+                                                                              const old = await getCoupon(env, code);
+                                                                              const cp = { code, type, value, min, maxOff, expires, maxUses, for: ["web", "express"].includes(b.for) ? b.for : "both", active: b.active !== false, used: old ? old.used || 0 : 0 };
+                                                                              await env.RF.put("cp:" + code, JSON.stringify(cp));
+                                                                              return out({ ok: true, coupon: cp });
+                                                                              }
+                                                                              if (path === "/admin/coupon-delete" && req.method === "POST") {
+                                                                              const b = await readJson(req, 500), code = b && normCode(b.code);
+                                                                              if (!code || !(await getCoupon(env, code))) return out({ error: "Nahi mila." }, 404);
+                                                                              await env.RF.delete("cp:" + code);
+                                                                              return out({ ok: true });
+                                                                              }
+                                                                              return out({ error: "Nahi mila." }, 404);
+                                                                              }
+
+                                                                              // ===== Roydax Express: orders for the Express shop (own catalog: express/catalog.json) =====
+                                                                              // mode "online" = customer pays now. mode "qr" = customer pays by UPI when the rider arrives, using the pay link. Both are paid through Razorpay.
+                                                                              async function createXOrder(env, body, ip) {
+                                                                              if (await limited(env, "xo:" + ip, 12, 3600)) return out({ error: "Bahut zyada koshish ho gayi. Thodi der baad try karo." }, 429);
+                                                                              const cfg = await getCfg(env);
+                                                                              if (!cfg.keyId || !cfg.keySecret) return out({ error: "Payment abhi set nahi hai." }, 503);
+                                                                              const c = body.cust || {};
+                                                                              const name = String(c.name || "").trim(), phone = String(c.phone || ""), addr = String(c.addr || "").trim(), pin = String(c.pin || "").replace(/\D/g, "");
+                                                                              if (name.length < 2 || name.length > 80 || !/^[6-9]\d{9}$/.test(phone) || addr.length < 10 || addr.length > 300 || pin.length !== 6) return out({ error: "Name, phone ya address sahi nahi hai." }, 400);
+                                                                              const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
+                                                                              if (!items.length) return out({ error: "Bag khali hai." }, 400);
+                                                                              const r = await siteGet("express/catalog.json", { cf: { cacheTtl: 5 } });
+                                                                              if (!r.ok) return out({ error: "Shop ka data nahi mila." }, 502);
+                                                                              const cat = await r.json().catch(() => ({}));
+                                                                              if (cat.closed === true) return out({ error: "Shop abhi band hai." }, 400);
+                                                                              const list = Array.isArray(cat.products) ? cat.products : [];
+                                                                              let subtotal = 0, delivery = 0; const lines = [], want = {};
+                                                                              for (const it of items) {
+                                                                              const p = list.find(x => x.id === it.id), qty = Math.floor(Number(it.qty));
+                                                                              if (!p || p.active === false || p.soldOut === true || !(qty >= 1 && qty <= 20) || !(p.sizes || []).includes(it.size)) return out({ error: "Ek kapda ab available nahi hai. Bag dobara dekho." }, 400);
+                                                                              want[p.id] = (want[p.id] || 0) + qty;
+                                                                              if (p.qty != null && want[p.id] > Number(p.qty)) return out({ error: "Ek kapde ka stock kam hai. Bag dobara dekho." }, 400);
+                                                                              const up = Math.round(Number(p.price));
+                                                                              if (!(up > 0)) return out({ error: "Amount sahi nahi hai." }, 400);
+                                                                              subtotal += up * qty; delivery = Math.max(delivery, Math.max(0, Math.round(Number(p.del) || 0)));
+                                                                              lines.push({ name: p.name, size: it.size, qty, price: up });
+                                                                              }
+                                                                              const gross = subtotal; let off = 0, couponCode = "";
+                                                                              if (body.coupon) { const cc = await checkCoupon(env, body.coupon, gross, phone, "express"); if (cc.err) return out({ error: cc.err }, 400); off = cc.off; couponCode = cc.code; subtotal = gross - off; }
+                                                                              const total = subtotal + delivery, mode = body.mode === "qr" ? "qr" : "online";
+                                                                              const ref = String(body.ref || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
+                                                                              const rz = await fetch("https://api.razorpay.com/v1/orders", {
+                                                                              method: "POST",
+                                                                              headers: { "content-type": "application/json", authorization: auth(cfg) },
+                                                                              body: JSON.stringify({ amount: total * 100, currency: "INR", receipt: ref || undefined, notes: { ref, name, phone, type: "express-" + mode, coupon: couponCode } })
+                                                                              });
+                                                                              const j = await rz.json().catch(() => ({}));
+                                                                              if (!rz.ok || !j.id) return out({ error: "Razorpay ne order nahi banaya. Keys check karo." }, 502);
+                                                                              await putOrder(env, { id: j.id, ref, type: "online", express: true, payLater: mode === "qr", advance: 0, due: 0, lines, subtotal, gross, coupon: couponCode, discount: off, delivery, amount: total * 100, cust: { name, phone, addr: "[EXPRESS " + pin + "] " + addr }, status: "created", createdAt: new Date().toISOString() });
+                                                                              return out({ key: cfg.keyId, orderId: j.id, amount: total * 100, ref, subtotal, delivery, discount: off });
+                                                                              }
+
+                                                                              // Pay page: needs order number AND last 4 digits of the phone. Gives what is needed to open Razorpay, or says it is already paid.
+                                                                              async function xpay(env, b, ip) {
+                                                                              if (await limited(env, "xp:" + ip, 60, 3600)) return out({ error: "Bahut zyada koshish. Thodi der baad dekho." }, 429);
+                                                                              const ref = String(b.id || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12), l4 = String(b.last4 || "").replace(/\D/g, "");
+                                                                              const bad = out({ error: "Order nahi mila." }, 404);
+                                                                              if (ref.length < 4 || l4.length !== 4) return bad;
+                                                                              const oid = await env.RF.get("x:" + ref), o = oid && await getOrder(env, oid);
+                                                                              if (!o || !o.express || !same(String(o.cust.phone).slice(-4), l4)) return bad;
+                                                                              const base = { ok: true, status: o.status, amount: o.amount, delivery: o.delivery || 0, subtotal: o.subtotal || 0, name: String(o.cust.name).split(" ")[0], lines: (o.lines || []).map(x => ({ name: x.name, size: x.size, qty: x.qty, price: x.price })) };
+                                                                              if (o.status === "created") { const cfg = await getCfg(env); return out({ ...base, key: cfg.keyId, orderId: o.id }); }
+                                                                              return out(base);
+                                                                              }
+
+                                                                              const core = {
+                                                                              async fetch(req, env) {
+                                                                                                                                                            const path = new URL(req.url).pathname;
+                                                                              if (req.method === "OPTIONS") return req.headers.get("origin") === ORIGIN ? new Response(null, { status: 204, headers: cors }) : new Response(null, { status: 403 });
+                                                                              try {
+                                                                              if (path === "/order" && req.method === "POST") {
+                                                                              const b = await readJson(req, 8000);
+                                                                              return b ? await createOrder(env, b, ipOf(req)) : out({ error: "Request sahi nahi hai." }, 400);
+                                                                              }
+                                                                              if (path === "/verify" && req.method === "POST") {
+                                                                              const b = await readJson(req, 2000);
+                                                                              return b ? await verify(env, b) : out({ ok: false }, 400);
+                                                                              }
+                                                                              if (path === "/track" && req.method === "POST") {
+                                                                              const b = await readJson(req, 1000);
+                                                                              return b ? await track(env, b, ipOf(req)) : out({ error: "Request sahi nahi hai." }, 400);
+                                                                              }
+                                                                              if (path === "/coupon" && req.method === "POST") {
+                                                                              const b = await readJson(req, 4000);
+                                                                              return b ? await couponCheck(env, b, ipOf(req)) : out({ error: "Request sahi nahi hai." }, 400);
+                                                                              }
+                                                                              if (path === "/xorder" && req.method === "POST") {
+                                                                              const b = await readJson(req, 8000);
+                                                                              return b ? await createXOrder(env, b, ipOf(req)) : out({ error: "Request sahi nahi hai." }, 400);
+                                                                              }
+                                                                              if (path === "/xpay" && req.method === "POST") {
+                                                                              const b = await readJson(req, 1000);
+                                                                              return b ? await xpay(env, b, ipOf(req)) : out({ error: "Request sahi nahi hai." }, 400);
+                                                                              }
+                                                                              if (path === "/webhook" && req.method === "POST") return await webhook(env, req);
+                                                                              if (path.startsWith("/admin/")) return await admin(env, req, path);
+                                                                              return out({ ok: true, name: "rudra-fashion-pay" });
+                                                                              } catch (e) { return out({ error: "Server error" }, 500); }
+                                                                              }
+                                                                              };
+
+                                                                              // Wrapper: answer CORS for whichever allowed site is calling (old or new link).
+                                                                              export default {
+                                                                                async fetch(req, env) {
+                                                                                    const o = req.headers.get("origin");
+                                                                                        const ok = ORIGINS.includes(o);
+                                                                                            if (req.method === "OPTIONS") return ok ? new Response(null, { status: 204, headers: { ...cors, "access-control-allow-origin": o } }) : new Response(null, { status: 403 });
+                                                                                                const res = await core.fetch(req, env);
+                                                                                                    if (!ok) return res;
+                                                                                                        const h = new Headers(res.headers);
+                                                                                                            h.set("access-control-allow-origin", o);
+                                                                                                                return new Response(res.body, { status: res.status, headers: h });
+                                                                                                                  }
+                                                                                                                  };
