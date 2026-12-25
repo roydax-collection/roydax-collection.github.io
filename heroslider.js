@@ -15,6 +15,8 @@
     ".hs-dots i{width:7px;height:7px;border-radius:50%;background:rgba(10,10,10,.35);cursor:pointer}" +
     ".hs-dots i.on{background:#0a0a0a}" +
     ".hs-row{display:flex;justify-content:center;padding:6px 20px 26px}" +
+    ".hs-ban{display:block;position:relative;width:100%;aspect-ratio:814/174;overflow:hidden;border-radius:4px}" +
+    ".hs-ban img{position:absolute;width:132.68%;left:-16.34%;top:-105.75%;max-width:none;height:auto}" +
     ".hs-btn{min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #0a0a0a;background:#0a0a0a;color:#fff;font:700 15px var(--body,sans-serif);display:inline-flex;align-items:center;text-decoration:none}";
   document.head.appendChild(css);
   var box = document.createElement("section");
@@ -61,6 +63,9 @@
   sl.appendChild(dots);
   var row = document.createElement("div"); row.className = "hs-row";
   var a = document.createElement("a"); a.className = "hs-btn"; a.href = "#shop"; a.textContent = "Shop the collection";
+  var bn = new Image(); bn.alt = "Think like a lawyer, execute like a mafia, fight like a warrior, rule like a gangster."; bn.decoding = "async";
+  bn.onload = function () { a.className = "hs-ban"; a.setAttribute("aria-label", "Shop the collection"); a.textContent = ""; a.appendChild(bn); };
+  bn.src = "1000085572.jpg";
   row.appendChild(a); w.appendChild(sl); w.appendChild(row); box.appendChild(w);
   hero.parentNode.insertBefore(box, hero);
   hero.style.display = "none";
