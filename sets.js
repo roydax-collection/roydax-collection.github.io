@@ -18,16 +18,25 @@
   };
   var css = document.createElement("style");
   css.textContent =
-    ".sets{margin:26px 0 8px}.sets h2{font-size:clamp(22px,5vw,30px);margin:0 0 4px}.sets .sub{margin:0 0 14px;opacity:.75;font-size:14px}" +
-    ".sets-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}.sets-row::-webkit-scrollbar{display:none}" +
-    ".sset{flex:0 0 min(300px,82vw);width:min(300px,82vw);min-width:0;overflow:hidden;box-sizing:border-box;scroll-snap-align:start;border:1px solid rgba(127,127,127,.35);border-radius:16px;padding:12px;background:rgba(127,127,127,.07)}" +
-    ".sset .who{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--brass,#a07a2b);color:var(--brass-ink,#111)}" +
-    ".sset h3{margin:8px 0 10px;font-size:16px}" +
-    ".sset .ph{display:flex;gap:6px;margin-bottom:10px}.sset .ph{min-width:0}.sset .ph img{flex:1 1 0;width:0;min-width:0;max-width:none;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#ddd}" +
+    ".sets{margin:38px auto 12px;position:relative}" +
+    ".sets .eb{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--brass,#c9a25f);margin:0 0 6px}" +
+    ".sets h2{font-family:var(--display,Georgia,serif);font-size:clamp(30px,8vw,44px);line-height:1.05;margin:0 0 6px}.sets h2 em{font-style:italic;color:var(--brass,#c9a25f)}" +
+    ".sets .sub{margin:0 0 18px;opacity:.78;font-size:14px;max-width:46ch}" +
+    ".sets-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sets-row::-webkit-scrollbar{display:none}" +
+    ".sset{flex:0 0 min(318px,86vw);width:min(318px,86vw);min-width:0;box-sizing:border-box;scroll-snap-align:start;position:relative;border-radius:8px;padding:18px 16px;background:#eadfc8 radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px) 0 0/6px 6px;color:#1b1610;box-shadow:0 14px 30px rgba(0,0,0,.35)}" +
+    ".sset .top{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:#7a5c22;margin-bottom:2px}" +
+    ".sset h3{margin:0 0 14px;font-family:var(--display,Georgia,serif);font-size:27px;line-height:1.05;color:#1b1610}" +
+    ".sset .ph{position:relative;height:268px;margin-bottom:6px}" +
+    ".sset .pol{position:absolute;background:#fff;padding:7px 7px 30px;box-shadow:0 10px 22px rgba(0,0,0,.32);box-sizing:border-box}.sset .pol img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;max-width:none;background:#ddd}" +
+    ".sset .pol span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:12px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}" +
+    ".sset .pol:before{content:'';position:absolute;left:50%;top:-8px;width:58px;height:18px;margin-left:-29px;background:rgba(214,170,90,.72);transform:rotate(-3deg);z-index:2}" +
+    ".sset .tag{position:absolute;right:-6px;top:-8px;z-index:5;width:100px;background:#111;color:#f3ece1;border-radius:8px;padding:22px 8px 10px;text-align:center;transform:rotate(7deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}" +
+    ".sset .tag:before{content:'';position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#eadfc8}" +
+    ".sset .tag b{display:block;font-size:9px;letter-spacing:.2em;color:#c9a25f}.sset .tag i{font-style:normal;font-family:Georgia,serif;font-size:27px;font-weight:700}.sset .tag s{display:block;font-size:12px;opacity:.55}" +
+    ".sset .sv{margin:8px 0 10px;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#7a5c22}" +
     ".sset .it{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.sset .it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".sset select{font:inherit;font-size:13px;padding:4px 6px;border-radius:8px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit}" +
-    ".sset .pr{margin:10px 0 8px;font-size:20px;font-weight:800}.sset .pr s{font-size:14px;font-weight:500;opacity:.6;margin-left:6px}.sset .pr em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--brass,#a07a2b)}" +
-    ".sset button{width:100%;min-height:46px;border:0;border-radius:999px;background:var(--brass,#a07a2b);color:var(--brass-ink,#111);font:inherit;font-weight:800;cursor:pointer}";
+    ".sset select{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #1b1610;background:transparent;color:#1b1610}" +
+    ".sset button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:4px;background:#111;color:#f3ece1;font:inherit;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .15s}.sset button:active{transform:scale(.97)}";
   document.head.appendChild(css);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function short(n) { n = String(n).split(/\s[|(–—]\s?|\s\(|\s[|]/)[0].replace(/^\d+\.\s*/, "").trim(); return n.length > 34 ? n.slice(0, 32).replace(/\s+\S*$/, "") + "…" : n; }
@@ -36,13 +45,17 @@
     var sets = S.sets.filter(valid); if (!sets.length) return;
     S.sets = sets;
     var sec = document.createElement("section"); sec.className = "wrap sets"; sec.id = "sets"; sec.setAttribute("aria-label", "Complete the look");
-    var html = '<h2>Complete the look</h2><p class="sub">Poora set lo, ' + inr(S.off) + ' kam. Pick sizes and add the whole set in one tap.</p><div class="sets-row">';
-    sets.forEach(function (s) {
+    var html = '<p class="eb">Styled sets</p><h2>Complete <em>the look</em></h2><p class="sub">Buy the full set and save ' + inr(S.off) + '. Pick your sizes and add everything in one tap.</p><div class="sets-row">';
+    sets.forEach(function (s, n) {
       var ps = s.items.map(function (id) { return products.find(function (x) { return x.id === id; }); });
-      html += '<article class="sset" data-set="' + esc(s.id) + '"><span class="who">' + esc(s.who || "") + "</span><h3>" + esc(s.title) + "</h3><div class=\"ph\">" +
-        ps.map(function (p) { return '<img src="' + esc((p.images && p.images[0]) || p.img || "") + '" alt="' + esc(short(p.name)) + '" loading="lazy">'; }).join("") + "</div>" +
+      var cap = String(s.title).split(/\s\+\s/), k = ps.length, w = k > 2 ? 44 : 56;
+      html += '<article class="sset" data-set="' + esc(s.id) + '"><div class="top">' + esc(s.who || "") + " \u00B7 Look " + (n < 9 ? "0" : "") + (n + 1) + '</div><h3>' + esc(s.title) + '</h3><div class="ph"><div class="tag" data-pr></div>' +
+        ps.map(function (p, i) {
+          var left = k > 1 ? i * (100 - w) / (k - 1) : 0, top = i % 2 ? 30 : 4, rot = i % 2 ? 4 : -5;
+          return '<div class="pol" style="width:' + w + '%;left:' + left + "%;top:" + top + "px;transform:rotate(" + rot + 'deg);z-index:' + (i + 1) + '"><img src="' + esc((p.images && p.images[0]) || p.img || "") + '" alt="' + esc(short(p.name)) + '" loading="lazy">' + (cap.length === k ? "<span>the " + esc(cap[i].toLowerCase()) + "</span>" : "") + "</div>";
+        }).join("") + '</div><div class="sv">wear them together, save ' + inr(S.off) + "</div>" +
         ps.map(function (p) { return '<div class="it"><span>' + esc(short(p.name)) + "</span><select data-p=\"" + esc(p.id) + '" aria-label="Size for ' + esc(short(p.name)) + '">' + (p.sizes || []).map(function (z) { return "<option>" + esc(z) + "</option>"; }).join("") + "</select></div>"; }).join("") +
-        '<div class="pr" data-pr></div><button type="button" data-add>Poora set bag mein daalo</button></article>';
+        '<button type="button" data-add>\uD83D\uDECD\uFE0F Add full set to bag</button></article>';
     });
     sec.innerHTML = html + "</div>";
     shop.parentNode.insertBefore(sec, shop);
@@ -55,7 +68,7 @@
   }
   function price(a) {
     var tot = 0; picks(a).forEach(function (k) { tot += pz(products.find(function (x) { return x.id === k.id; }), k.size); });
-    a.querySelector("[data-pr]").innerHTML = inr(tot - S.off) + "<s>" + inr(tot) + "</s><em>You save " + inr(S.off) + "</em>";
+    a.querySelector("[data-pr]").innerHTML = "<b>SET PRICE</b><i>" + inr(tot - S.off) + "</i><s>" + inr(tot) + "</s>";
   }
   function add(a) {
     picks(a).forEach(function (k) {
