@@ -1,6 +1,29 @@
 {
   "products": [
     {
+      "id": "pmy2tuxc6",
+      "name": "ROYDAX \"Perspective\" Classical Sculpture Back-Print Oversized T-Shirt (White)",
+      "category": "Men",
+      "price": 499,
+      "mrp": 570,
+      "desc": "Clean, sharp, and versatile. This solid white crew-neck tee features subtle \"PERSPECTIVE\" chest typography for a modern streetwear look. Soft, breathable, and b",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "type": "tee",
+      "tone": "#d8d0c0",
+      "images": [
+        "images/pmy2tuxc6-my2twdv20.jpg",
+        "images/pmy2tuxc6-my2twdv21.jpg"
+      ],
+      "img": "images/pmy2tuxc6-my2twdv20.jpg",
+      "soldOut": false
+    },
+    {
       "id": "pmy1ir96l",
       "name": "Men's Black \"TRUE Grit\" Neon Typography Oversized Cotton T-Shirt (Front & Back P (Black.)",
       "category": "Men",
@@ -1559,5 +1582,5 @@
       "soldOut": false
     }
   ],
-  "updated": "2026-12-24T12:11:02.756Z"
+  "updated": "2026-12-25T10:09:30.413Z"
 }
