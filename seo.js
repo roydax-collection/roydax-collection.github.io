@@ -29,7 +29,7 @@
       "addressCountry": "IN"
     },
     "areaServed": "IN",
-    "sameAs": ["https://www.instagram.com/rudra.fashion.in/"]
+    "sameAs": ["https://www.instagram.com/roydax.collection.in/"]
   });
   function abs(u) { return /^https?:/.test(u) ? u : BASE + String(u).replace(/^\//, ""); }
   function build() {
