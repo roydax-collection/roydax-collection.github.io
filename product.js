@@ -132,7 +132,8 @@ pp-bar .pp-add{background:transparent;color:#fff;border-color:#fff}
     const a = b.dataset.pp;
     if (a === "close") close();
     else if (a === "bag") openCart();
-    else if (a === "zoom")    else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }  openLb(cur.id, +b.dataset.i || 0);
+    else if (a === "zoom") openLb(cur.id, +b.dataset.i || 0);
+    else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
     else if (a === "size") {
       state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Selected: " + b.dataset.s;
       $("#ppSizes").classList.remove("need");
