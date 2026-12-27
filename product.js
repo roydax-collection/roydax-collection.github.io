@@ -101,7 +101,7 @@ pp-bar .pp-add{background:transparent;color:#fff;border-color:#fff}
 <li>Cash on delivery available.${esc(adv + fee)}</li>
 <li><span>Report damaged or wrong products within 48 hours with an unboxing video. <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
 </div></div>
-
+<div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDED2 Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDECD\uFE0F Buy now"}</button></div></div>`;
   }
 
   function open(id, i) {
@@ -132,7 +132,7 @@ pp-bar .pp-add{background:transparent;color:#fff;border-color:#fff}
     const a = b.dataset.pp;
     if (a === "close") close();
     else if (a === "bag") openCart();
-    else if (a === "zoom") openLb(cur.id, +b.dataset.i || 0);<div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDED2 Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDECD\uFE0F Buy now"}</button></div></div>`;
+    <div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDED2 Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDECD\uFE0F Buy now"}</button></div></div>`;
     else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
     else if (a === "size") {
       state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Selected: " + b.dataset.s;
