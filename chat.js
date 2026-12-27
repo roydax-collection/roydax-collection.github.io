@@ -8,7 +8,7 @@
   css.textContent = `
 .rfc-b{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--brass);color:var(--brass-ink,#111);font:800 14px var(--body,system-ui,sans-serif);box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
 .rfc-b svg{width:20px;height:20px}
-.rfc-up .rfc-b{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.rfc-up .rfc-b{bottom:var(--rfc-lift,86px);width:46px;min-height:46px;padding:0;gap:0;justify-content:center;font-size:0}
 .rfc-p{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:90;width:min(370px,calc(100vw - 24px));height:min(540px,72vh);display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden;font:14px/1.5 var(--body,system-ui,sans-serif)}
 .rfc-up .rfc-p{bottom:calc(146px + env(safe-area-inset-bottom,0px));height:min(480px,62vh)}
 .rfc-p[hidden]{display:none}
@@ -94,8 +94,9 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) toggle(false); });
 
   // Lift the button above the product page's Add to bag bar.
-  const pp = document.querySelector(".pp");
-  if (pp) new MutationObserver(() => root.classList.toggle("rfc-up", !pp.hidden)).observe(pp, { attributes: true, attributeFilter: ["hidden"] });
+  const lift = () => { const bar = document.querySelector(".pp:not([hidden]) .pp-bar"); root.style.setProperty("--rfc-lift", bar ? (bar.offsetHeight + 12) + "px" : "86px"); root.classList.toggle("rfc-up", !!bar); };
+  new MutationObserver(lift).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
+  window.addEventListener("resize", lift); lift();
 
   fetch("settings.json", { cache: "no-store" }).then(r => r.json()).then(j => {
     if (+j.codFee >= 0) S.codFee = +j.codFee; if (+j.freeAbove > 0) S.freeAbove = +j.freeAbove; if (+j.codAdvance >= 0) S.codAdvance = +j.codAdvance;
