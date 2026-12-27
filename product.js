@@ -132,8 +132,7 @@ pp-bar .pp-add{background:transparent;color:#fff;border-color:#fff}
     const a = b.dataset.pp;
     if (a === "close") close();
     else if (a === "bag") openCart();
-    <div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDED2 Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "\uD83D\uDECD\uFE0F Buy now"}</button></div></div>`;
-    else if (a === "thumb") { const s = slidesEl(); s.scrollTo({ left: +b.dataset.i * s.clientWidth, behavior: reduceMotion ? "auto" : "smooth" }); }
+        else if (a === "zoom") openLb(cur.id, +b.dataset.i || 0);
     else if (a === "size") {
       state.sel[cur.id] = b.dataset.s; $("#ppPrice").textContent = inr(pz(cur, b.dataset.s)); $("#ppPick").textContent = "Selected: " + b.dataset.s;
       $("#ppSizes").classList.remove("need");
