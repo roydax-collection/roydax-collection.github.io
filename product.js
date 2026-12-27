@@ -55,8 +55,9 @@
 .pp-bar{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .pp-bar div{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1000px;margin:0 auto}
 .pp-bar button{min-height:50px;border-radius:12px;font-weight:800;font-size:14.5px;border:2px solid var(--brass)}
-.pp-bar .pp-add{background:transparent;color:var(--brass)}
-.pp-bar .pp-buy{background:var(--brass);color:var(--brass-ink)}
+pp-bar .pp-add{background:transparent;color:#fff;border-color:#fff}
+.pp-bar .pp-buy{background:#fff;color:#111;border-color:#fff}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .pp-bar .pp-add{color:#111;border-color:#111}:root:not([data-theme="dark"]) .pp-bar .pp-buy{background:#111;color:#fff;border-color:#111}}p
 .pp-bar button:disabled{border-color:var(--line);background:var(--surface-2);color:var(--muted);cursor:not-allowed}
 @media(min-width:820px){.pp-slide{max-height:none}.pp-wrap{grid-template-columns:1fr 1fr;gap:34px;padding-top:24px}.pp-gal{position:sticky;top:76px;align-self:start}.pp-name{font-size:30px}}`;
   document.head.appendChild(css);
@@ -100,7 +101,7 @@
 <li>Cash on delivery available.${esc(adv + fee)}</li>
 <li><span>Report damaged or wrong products within 48 hours with an unboxing video. <a href="policies.html#returns" target="_blank" rel="noopener">Read policy</a></span></li>
 </div></div>
-<div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" : "Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>Buy now</button></div></div>`;
+<div class="pp-bar"><div><button class="pp-add" type="button" data-pp="add"${p.soldOut ? " disabled" : ""}>${p.soldOut ? "Sold out" :"\uD83D\uDED2"Add to bag"}</button><button class="pp-buy" type="button" data-pp="buy"${p.soldOut ? " disabled" : ""}>Buy now</button></div></div>`;
   }
 
   function open(id, i) {
